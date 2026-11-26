@@ -16,16 +16,17 @@ from .utils import get_device, save_model
 def objective(config: dict[str, Any], data_dir: str | os.PathLike) -> None:
     """Train a model for a given configuration.
 
-    Trains a model on MNIST according to the configuration and reports the mean loss.
-    Also saves checkpoints to `'checkpoint.pt'` files.  Checkpoints contain model,
-    optimizer and learning rate scheduler states as well as `'epoch'` metadata.
+    Trains a model on MNIST according to the configuration and reports the validation
+    loss as `'mean_loss'`.  Also saves checkpoints to `'checkpoint.pt'` files.
+    Checkpoints contain model, optimizer and learning rate scheduler states as well as
+    `'epoch'` metadata.
 
     Args:
         config (dict): Training configuration including `'batch_size'`, `'num_epochs'`,
             `'lr'`, `'weight_decay'`, `'epoch_lr_restart'`, `'patch_size'`,
             `'num_heads'`, `'latent_size_multiplier'`, `'num_layers'`, `'encoder_size'`,
             `'head_size'`, `'dropout'`, `'encoder_activation'` and `'head_activation'`.
-        data_dir (str or os.PathLike): Directory of the MNIST training data.
+        data_dir (str or os.PathLike): Directory of the MNIST dataset.
     """
 
     # Define callback function for checkpoint saving
@@ -97,7 +98,7 @@ def fit(
         exp_name (str): Name of the experiment.
         storage_path (str or os.PathLike): Path of the experiment directory.
         num_samples (int): The number of hyperparameter configurations to try.
-        num_epochs (int): The number of epochs per optimization.
+        num_epochs (int): The maximum number of epochs per trial.
         model_dir (str or os.PathLike): Directory to save the best model to.
         resources (dict or None, optional): Resource configuration per trial.
             Default: `None`.

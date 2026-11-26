@@ -62,7 +62,7 @@ def train_mnist(
     device: str | torch.device = "cpu",
     split_seed: int | None = None,
 ) -> None:
-    """Train a single model on MNIST and eventually save the model.
+    """Train a single model on MNIST and optionally save the model.
 
     Args:
         config (TrainConfigDict): Training configuration.
@@ -127,7 +127,7 @@ def make_mnist_model_config(train_config: TrainConfigDict) -> dict[str, Any]:
             hyperparameters.
 
     Returns:
-        model_config (dict): The vision transformer initialization configuration.
+        dict: The vision transformer initialization configuration.
     """
     model_config = {
         "num_channels": 1,
@@ -175,7 +175,8 @@ def train(
     """Train model.
 
     Initializes an optimizer and learning rate scheduler, contains the loop over epochs
-    and eventually evaluates validation performance.
+    and evaluates validation performance after each epoch if a validation loader is
+    provided.
 
     Args:
         model (torch.nn.Module): Model to train.
@@ -192,8 +193,8 @@ def train(
             training loss (`float`), validation loss (`float` or `None`),
             model (`torch.nn.Module`), optimizer (`torch.optim.Optimizer`) and
             lr_scheduler (`torch.optim.lr_scheduler.LRScheduler`).  Default: `None`.
-        resume_states (dict or None, optional): Dictionary with states to resume.
-            Default: `None`.
+        resume_states (ResumeStatesDict or None, optional): Dictionary with states to
+            resume.  Default: `None`.
         device (str or torch.device, optional): Device to train the model on.
             Default: `'cpu'`.
     """

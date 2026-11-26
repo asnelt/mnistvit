@@ -12,8 +12,8 @@ def preprocess_mnist(
 ) -> datasets.VisionDataset:
     """Preprocess the MNIST dataset.
 
-    Normalizes the MNIST dataset with training mean and variance and eventually
-    augments the dataset with random affine transformations.
+    Normalizes the MNIST dataset with training mean and standard deviation and
+    optionally augments the dataset with random affine transformations.
 
     Args:
         data_dir (str or os.PathLike): Directory of the MNIST dataset.
@@ -54,7 +54,7 @@ def get_train_loaders_mnist(
 
     Args:
         data_dir (str or os.PathLike): Directory of the MNIST dataset.
-        batch_size (int): Size of the batches of the training loaders.
+        batch_size (int): Size of the batches of the training and validation loaders.
         train_fraction (float, optional): Fraction of the set used for the training
             loader.  The remainder is used for the validation loader.  Default: 1.0.
         use_augmentation (bool, optional): If true, augments the training set with
@@ -104,8 +104,9 @@ def get_test_loader_mnist(data_dir: str | PathLike, batch_size: int) -> DataLoad
 def read_digit_image(image_file: str | PathLike) -> torch.Tensor:
     """Load a single digit image from a file.
 
-    Center crops and resizes the image to 28 by 28 pixels.  Also inverts the image if
-    there are more bright than dark pixels.
+    Center crops and resizes the image to 28 by 28 pixels, then standardizes it with its
+    own mean and standard deviation.  Also inverts the image if there are more bright
+    than dark pixels.
 
     Args:
         image_file (str or os.PathLike): The image file.
