@@ -208,7 +208,6 @@ def train(
         start_epoch = resume_states["epoch"] + 1
         optimizer.load_state_dict(resume_states["optimizer"])
         lr_scheduler.load_state_dict(resume_states["lr_scheduler"])
-    device_type = torch.device(device).type
     iters = len(train_loader)
     for epoch in range(start_epoch, num_epochs):
         model.train()
@@ -218,9 +217,8 @@ def train(
             batch_size = target.size(0)
             data, target = data.to(device), target.to(device)
             optimizer.zero_grad()
-            with torch.autocast(device_type=device_type, dtype=torch.bfloat16):
-                output = model(data)
-                loss = loss_fn(output, target)
+            output = model(data)
+            loss = loss_fn(output, target)
             loss.backward()
             optimizer.step()
             lr_scheduler.step(epoch + step / iters)
