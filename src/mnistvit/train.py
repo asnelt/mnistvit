@@ -395,9 +395,9 @@ def main() -> None:
         lr_scheduler: torch.optim.lr_scheduler.LRScheduler,
     ) -> None:
         print(
-            f"epoch: {epoch + 1}\t"
-            f"training loss: {train_loss}\t"
-            f"validation loss: {val_loss}"
+            f"epoch: {epoch + 1},\t"
+            f"training loss: {train_loss:.6f},\t"
+            f"validation loss: {'None' if val_loss is None else f'{val_loss:.6f}'}"
         )
 
     use_augmentation = not args.no_augmentation
